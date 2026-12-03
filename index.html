@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Soirée Coop entre Potes — Sélection de jeux</title>
+  <meta name="description" content="7 jeux coop à tester entre potes : PEAK, RV There Yet?, Gamble With Your Friends, Schedule I, R.E.P.O., Lethal Company et Big Walk. Trailers intégrés + votes !" />
+  <meta property="og:title" content="🎮 Soirée Coop entre Potes" />
+  <meta property="og:description" content="Matte les trailers directement sur la page, vote pour les jeux qui te chauffent et partage ton top au groupe !" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0f19" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            surface: {
+              dark: '#0b0f19',
+              card: '#131926',
+              elevated: '#1b2335'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.96); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out forwards; }
+
+    .pb-safe { padding-bottom: max(0.75rem, env(safe-area-inset-bottom)); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-surface-dark dark:text-slate-100 antialiased min-h-screen transition-colors">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-32 sm:pb-28">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+      <div class="min-w-0">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-1">
+          <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+          <span>7 idées pour la prochaine session</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          Soirée Coop entre Potes
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Clique sur une vignette pour lancer le trailer, vote pour tes favoris et copie ta sélection pour le groupe.
+        </p>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="themeToggle"
+          type="button"
+          title="Changer de thème"
+          aria-label="Changer de thème"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-card text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition cursor-pointer shrink-0"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <button
+          id="randomBtn"
+          type="button"
+          class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white active:scale-[0.98] transition cursor-pointer shadow-sm"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+            <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="12" cy="12" r="1.2" fill="currentColor"></circle>
+            <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+            <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span>Tirer au sort</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Filter Bar (horizontally scrollable on mobile) -->
+    <nav aria-label="Filtres" class="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+      <div id="filterBar" class="inline-flex sm:flex sm:flex-wrap items-center gap-2 whitespace-nowrap py-1"></div>
+    </nav>
+
+    <!-- Random Winner Banner -->
+    <div
+      id="winnerBanner"
+      class="hidden mt-4 p-3.5 sm:p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-400/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-pop"
+      role="status"
+      aria-live="polite"
+    >
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <p class="text-xs font-medium text-indigo-700 dark:text-indigo-300" id="winnerLabel">Le destin a choisi</p>
+          <p class="text-sm sm:text-base font-bold truncate" id="winnerTitle"></p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="winnerPlayBtn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span>Trailer</span>
+        </button>
+        <a
+          id="winnerSteam"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-surface-elevated border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition"
+        >
+          Steam
+        </a>
+        <button
+          id="closeWinner"
+          type="button"
+          class="inline-flex items-center justify-center min-h-[36px] px-2.5 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+          aria-label="Fermer"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Game Cards Grid -->
+    <main id="gamesGrid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden mt-8 text-center py-10 px-4 rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-slate-800">
+      <p class="text-sm font-medium">Aucun jeu ne correspond à ce filtre.</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="mt-3 inline-flex items-center min-h-[38px] px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white cursor-pointer"
+      >
+        Afficher tous les jeux
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Sticky Bottom Selection Bar -->
+  <div
+    id="selectionBar"
+    class="hidden fixed bottom-0 inset-x-0 z-30 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-surface-card/95 backdrop-blur-md px-4 pt-3 pb-safe shadow-lg"
+  >
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs sm:text-sm font-bold truncate" id="selectionSummary">0 jeu sélectionné</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 truncate" id="selectionNames"></p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="clearSelectionBtn"
+          type="button"
+          class="min-h-[40px] px-2.5 py-2 rounded-xl text-xs font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+        >
+          Effacer
+        </button>
+        <button
+          id="copySelectionBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white active:scale-[0.98] transition cursor-pointer"
+        >
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnText">Partager / Copier</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integrated YouTube Video Player Modal -->
+  <div
+    id="videoModal"
+    class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="videoModalTitle"
+  >
+    <div class="w-full max-w-3xl rounded-2xl bg-slate-900 border border-slate-700/80 overflow-hidden shadow-2xl animate-pop">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-800">
+        <div class="min-w-0">
+          <h2 id="videoModalTitle" class="text-sm sm:text-base font-bold text-white truncate"></h2>
+          <p id="videoModalSub" class="text-xs text-slate-400 truncate"></p>
+        </div>
+        <button
+          id="closeVideoModal"
+          type="button"
+          aria-label="Fermer le lecteur"
+          class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center shrink-0 cursor-pointer transition"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 16:9 Responsive Iframe -->
+      <div class="relative w-full aspect-video bg-black">
+        <iframe
+          id="youtubeIframe"
+          class="absolute inset-0 w-full h-full"
+          src=""
+          title="Lecteur vidéo YouTube"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-slate-950/60 border-t border-slate-800">
+        <a
+          id="videoModalYoutube"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition"
+        >
+          <svg class="w-4 h-4 text-red-500 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+          </svg>
+          <span>Ouvrir sur YouTube</span>
+        </a>
+        <a
+          id="videoModalSteam"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition"
+        >
+          <span>Voir sur Steam</span>
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <line x1="10" y1="14" x2="21" y2="3"></line>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Copy Modal -->
+  <div id="copyModal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-end sm:items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-surface-card border border-slate-200 dark:border-slate-700 p-4 space-y-3 animate-pop">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-bold">Copier ta sélection</h2>
+        <button id="closeCopyModal" type="button" class="text-xs text-slate-500 hover:text-slate-900 dark:hover:text-white px-2 py-1 cursor-pointer">
+          Fermer
+        </button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">Sélectionne et copie le texte ci-dessous pour l'envoyer sur Discord ou WhatsApp :</p>
+      <textarea
+        id="copyTextarea"
+        rows="5"
+        readonly
+        class="w-full rounded-xl bg-slate-100 dark:bg-surface-dark border border-slate-200 dark:border-slate-700 p-3 text-xs focus:outline-none"
+      ></textarea>
+    </div>
+  </div>
+
+  <script>
+    const GAMES = [
+      {
+        id: 'peak',
+        appId: '3527290',
+        youtubeId: 'jrlUVhLBjG0',
+        title: 'PEAK',
+        players: '1–4',
+        maxPlayers: 4,
+        categories: ['physique'],
+        tags: ['Escalade', 'Physique', 'Chat proximité'],
+        description: "Jeu d'escalade coop basé sur la physique où des scouts échoués doivent gravir une montagne qui change chaque jour, avec chat de proximité.",
+        steamUrl: 'https://store.steampowered.com/app/3527290/PEAK/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=jrlUVhLBjG0',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-sky-900 via-cyan-800 to-teal-700'
+      },
+      {
+        id: 'rv-there-yet',
+        appId: '3949040',
+        youtubeId: 'H7mXFwVNX6Y',
+        title: 'RV There Yet?',
+        players: '1–4',
+        maxPlayers: 4,
+        categories: ['physique'],
+        tags: ['Road trip', 'Physique', 'Chaos'],
+        description: "Road trip chaotique où vous devez ramener votre caravane à bon port en gérant la conduite, les treuils physiques et des obstacles improbables.",
+        steamUrl: 'https://store.steampowered.com/app/3949040/RV_There_Yet/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=H7mXFwVNX6Y',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-amber-900 via-orange-700 to-amber-600'
+      },
+      {
+        id: 'gamble',
+        appId: '3892270',
+        youtubeId: 'u5GKXiOGiI0',
+        title: 'Gamble With Your Friends',
+        players: '1–6',
+        maxPlayers: 6,
+        categories: ['5plus', 'gestion'],
+        tags: ['Casino crawler', 'Quota', 'Jusqu’à 6'],
+        description: "« Casino crawler » coop avec compte commun et grosse dette : 5 minutes par jour dans une tour de casino pour atteindre le quota sans tout perdre.",
+        steamUrl: 'https://store.steampowered.com/app/3892270/Gamble_With_Your_Friends/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=u5GKXiOGiI0',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-indigo-950 via-purple-800 to-pink-800'
+      },
+      {
+        id: 'schedule-1',
+        appId: '3164500',
+        youtubeId: 'SeekDq3f9UE',
+        title: 'Schedule I',
+        players: '1–4',
+        maxPlayers: 4,
+        categories: ['gestion'],
+        tags: ['Simulation', 'Gestion', 'Décalé'],
+        description: "Simulation coop décalée où vous partez de zéro pour monter votre petit empire illégal (production, livraisons, gestion et courses-poursuites).",
+        steamUrl: 'https://store.steampowered.com/app/3164500/Schedule_I/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=SeekDq3f9UE',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-emerald-950 via-emerald-800 to-slate-900'
+      },
+      {
+        id: 'repo',
+        appId: '3241660',
+        youtubeId: '0ais4U7UX14',
+        title: 'R.E.P.O.',
+        players: '1–6',
+        maxPlayers: 6,
+        categories: ['5plus', 'horreur', 'physique'],
+        tags: ['Extraction', 'Horreur fun', 'Physique'],
+        description: "Jeu d'extraction horrifique et comique ultra physique : récupérez des objets fragiles dans des lieux hantés tout en évitant des monstres attirés par vos voix.",
+        steamUrl: 'https://store.steampowered.com/app/3241660/REPO/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=0ais4U7UX14',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-zinc-950 via-purple-950 to-red-950'
+      },
+      {
+        id: 'lethal-company',
+        appId: '1966720',
+        youtubeId: 'm5RB0Ej1mFg',
+        title: 'Lethal Company',
+        players: '1–4',
+        maxPlayers: 4,
+        categories: ['horreur'],
+        tags: ['Classique', 'Extraction', 'Horreur'],
+        description: "Le classique de l'extraction coop : fouillez des lunes abandonnées pleines de monstres pour vendre de la ferraille et respecter le quota de la Compagnie.",
+        steamUrl: 'https://store.steampowered.com/app/1966720/Lethal_Company/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=m5RB0Ej1mFg',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-stone-950 via-red-900 to-amber-800'
+      },
+      {
+        id: 'big-walk',
+        appId: '1478500',
+        youtubeId: 'G0ez7AP4-GM',
+        title: 'Big Walk',
+        players: '2–12',
+        maxPlayers: 12,
+        categories: ['5plus', 'gestion'],
+        tags: ['Exploration', 'Énigmes', 'Jusqu’à 12'],
+        description: "Balade coopérative décalée en monde ouvert par les créateurs d'Untitled Goose Game, centrée sur l'exploration, les énigmes et la communication.",
+        steamUrl: 'https://store.steampowered.com/app/1478500/Big_Walk/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=G0ez7AP4-GM',
+        youtubeLabel: 'Démo gameplay',
+        gradient: 'from-sky-500 via-emerald-500 to-lime-600'
+      }
+    ];
+
+    const FILTERS = [
+      { id: 'all', label: 'Tous', count: GAMES.length },
+      { id: '5plus', label: '5+ joueurs', count: GAMES.filter(g => g.maxPlayers >= 5).length },
+      { id: 'physique', label: 'Physique & Chaos', count: GAMES.filter(g => g.categories.includes('physique')).length },
+      { id: 'horreur', label: 'Horreur & Extraction', count: GAMES.filter(g => g.categories.includes('horreur')).length },
+      { id: 'gestion', label: 'Gestion & Exploration', count: GAMES.filter(g => g.categories.includes('gestion')).length }
+    ];
+
+    let activeFilter = 'all';
+    const selectedIds = new Set();
+    let highlightedId = null;
+    let currentWinnerGame = null;
+
+    const filterBar = document.getElementById('filterBar');
+    const gamesGrid = document.getElementById('gamesGrid');
+    const emptyState = document.getElementById('emptyState');
+    const selectionBar = document.getElementById('selectionBar');
+    const selectionSummary = document.getElementById('selectionSummary');
+    const selectionNames = document.getElementById('selectionNames');
+    const copyBtnText = document.getElementById('copyBtnText');
+    const winnerBanner = document.getElementById('winnerBanner');
+    const winnerLabel = document.getElementById('winnerLabel');
+    const winnerTitle = document.getElementById('winnerTitle');
+    const winnerSteam = document.getElementById('winnerSteam');
+
+    // Video modal elements
+    const videoModal = document.getElementById('videoModal');
+    const youtubeIframe = document.getElementById('youtubeIframe');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalSub = document.getElementById('videoModalSub');
+    const videoModalYoutube = document.getElementById('videoModalYoutube');
+    const videoModalSteam = document.getElementById('videoModalSteam');
+
+    function openVideoPlayer(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      videoModalTitle.textContent = game.title;
+      videoModalSub.textContent = `${game.youtubeLabel} · ${game.players} joueurs`;
+      videoModalYoutube.href = game.youtubeUrl;
+      videoModalSteam.href = game.steamUrl;
+      youtubeIframe.src = `https://www.youtube-nocookie.com/embed/${game.youtubeId}?autoplay=1&rel=0&playsinline=1`;
+      videoModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoPlayer() {
+      videoModal.classList.add('hidden');
+      youtubeIframe.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('closeVideoModal').addEventListener('click', closeVideoPlayer);
+    videoModal.addEventListener('click', (e) => {
+      if (e.target === videoModal) closeVideoPlayer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !videoModal.classList.contains('hidden')) {
+        closeVideoPlayer();
+      }
+    });
+
+    // Theme toggle
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    function getFilteredGames() {
+      if (activeFilter === 'all') return GAMES;
+      if (activeFilter === '5plus') return GAMES.filter(g => g.maxPlayers >= 5);
+      return GAMES.filter(g => g.categories.includes(activeFilter));
+    }
+
+    function renderFilters() {
+      filterBar.innerHTML = FILTERS.map(f => {
+        const isActive = f.id === activeFilter;
+        const base = 'inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer border';
+        const activeCls = isActive
+          ? 'bg-indigo-600 text-white border-transparent shadow-sm'
+          : 'bg-white dark:bg-surface-card text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-500';
+        return `
+          <button type="button" data-filter="${f.id}" class="${base} ${activeCls}">
+            <span>${f.label}</span>
+            <span class="opacity-75">${f.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      filterBar.querySelectorAll('button[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.dataset.filter;
+          renderFilters();
+          renderGames();
+        });
+      });
+    }
+
+    function renderGames() {
+      const list = getFilteredGames();
+      if (list.length === 0) {
+        gamesGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      gamesGrid.innerHTML = list.map(game => {
+        const isSelected = selectedIds.has(game.id);
+        const isWinner = highlightedId === game.id;
+        const steamThumb = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg`;
+        const ytThumb = `https://i.ytimg.com/vi/${game.youtubeId}/hqdefault.jpg`;
+
+        return `
+          <article
+            id="card-${game.id}"
+            class="group relative flex flex-col rounded-2xl bg-white dark:bg-surface-card border overflow-hidden transition shadow-sm hover:shadow-md ${
+              isWinner
+                ? 'border-indigo-500 ring-2 ring-indigo-500'
+                : 'border-slate-200 dark:border-slate-800'
+            }"
+          >
+            <!-- Vignette / Thumbnail with integrated Play trigger -->
+            <div class="relative w-full aspect-[460/215] overflow-hidden bg-gradient-to-br ${game.gradient}">
+              <img
+                src="${steamThumb}"
+                alt="Vignette ${game.title}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${ytThumb}';}else{this.remove();}"
+              />
+
+              <!-- Subtle overlay gradient -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/20 pointer-events-none"></div>
+
+              <!-- Clickable Center Play Overlay -->
+              <button
+                type="button"
+                data-play="${game.id}"
+                aria-label="Lire le trailer de ${game.title}"
+                class="absolute inset-0 w-full h-full flex items-center justify-center cursor-pointer group/play focus:outline-none"
+              >
+                <span class="w-12 h-12 rounded-full bg-black/60 group-hover/play:bg-indigo-600 text-white border border-white/25 backdrop-blur-sm flex items-center justify-center transition transform group-hover/play:scale-110 shadow-lg">
+                  <svg class="w-5 h-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                </span>
+              </button>
+
+              <!-- Player count pill -->
+              <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-black/70 text-white backdrop-blur-sm pointer-events-none">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span>${game.players} joueurs</span>
+              </div>
+
+              <!-- Vote / Interest Toggle -->
+              <button
+                type="button"
+                data-toggle="${game.id}"
+                aria-pressed="${isSelected}"
+                title="${isSelected ? 'Retirer de mes choix' : 'Je suis chaud !'}"
+                class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1 min-h-[34px] px-2.5 py-1 rounded-xl text-xs font-semibold border transition cursor-pointer backdrop-blur-sm ${
+                  isSelected
+                    ? 'bg-indigo-600 text-white border-indigo-400 shadow'
+                    : 'bg-black/65 text-white border-white/20 hover:bg-black/85'
+                }"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="${isSelected ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                </svg>
+                <span>${isSelected ? 'Chaud' : 'Voter'}</span>
+              </button>
+            </div>
+
+            <div class="p-4 flex flex-col flex-1 gap-3">
+              <!-- Title -->
+              <h2 class="text-base font-bold leading-snug break-words">
+                ${game.title}
+              </h2>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
+                ${game.description}
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5">
+                ${game.tags.map(tag => `
+                  <span class="px-2 py-0.5 rounded-md text-xs bg-slate-100 dark:bg-surface-elevated text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70">
+                    ${tag}
+                  </span>
+                `).join('')}
+              </div>
+
+              <!-- Action Buttons (thumb-friendly) -->
+              <div class="pt-2.5 mt-auto border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  data-play="${game.id}"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white active:scale-[0.98] transition cursor-pointer"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <span class="truncate">${game.youtubeLabel === 'Démo gameplay' ? 'Gameplay' : 'Trailer'}</span>
+                </button>
+                <a
+                  href="${game.steamUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-surface-elevated hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 active:scale-[0.98] transition"
+                >
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                  <span>Steam</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      gamesGrid.querySelectorAll('button[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.toggle;
+          if (selectedIds.has(id)) selectedIds.delete(id);
+          else selectedIds.add(id);
+          renderGames();
+          updateSelectionBar();
+        });
+      });
+
+      gamesGrid.querySelectorAll('button[data-play]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openVideoPlayer(btn.dataset.play);
+        });
+      });
+    }
+
+    function updateSelectionBar() {
+      const count = selectedIds.size;
+      if (count === 0) {
+        selectionBar.classList.add('hidden');
+        return;
+      }
+      selectionBar.classList.remove('hidden');
+      selectionSummary.textContent = count === 1 ? '1 jeu qui te chauffe' : `${count} jeux qui te chauffent`;
+      const names = GAMES.filter(g => selectedIds.has(g.id)).map(g => g.title);
+      selectionNames.textContent = names.join(' · ');
+    }
+
+    function buildShareText() {
+      const picked = GAMES.filter(g => selectedIds.has(g.id));
+      const lines = ['🎮 Mes choix pour la soirée coop :'];
+      picked.forEach(g => {
+        lines.push(`• ${g.title} (${g.players} joueurs)`);
+      });
+      return lines.join('\n');
+    }
+
+    document.getElementById('copySelectionBtn').addEventListener('click', async () => {
+      const text = buildShareText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Mes choix soirée coop', text });
+          return;
+        } catch (_) {}
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          copyBtnText.textContent = 'Copié !';
+          setTimeout(() => { copyBtnText.textContent = 'Partager / Copier'; }, 1800);
+          return;
+        }
+      } catch (_) {}
+      const modal = document.getElementById('copyModal');
+      const textarea = document.getElementById('copyTextarea');
+      textarea.value = text;
+      modal.classList.remove('hidden');
+      textarea.focus();
+      textarea.select();
+    });
+
+    document.getElementById('closeCopyModal').addEventListener('click', () => {
+      document.getElementById('copyModal').classList.add('hidden');
+    });
+
+    document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+      selectedIds.clear();
+      renderGames();
+      updateSelectionBar();
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeFilter = 'all';
+      renderFilters();
+      renderGames();
+    });
+
+    document.getElementById('randomBtn').addEventListener('click', () => {
+      const pool = selectedIds.size > 0
+        ? GAMES.filter(g => selectedIds.has(g.id))
+        : getFilteredGames();
+      if (pool.length === 0) return;
+
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      currentWinnerGame = pick;
+      highlightedId = pick.id;
+      renderGames();
+
+      winnerLabel.textContent = selectedIds.size > 0
+        ? 'Tiré au sort parmi tes choix'
+        : 'Le destin a choisi pour ce soir';
+      winnerTitle.textContent = `${pick.title} (${pick.players} joueurs)`;
+      winnerSteam.href = pick.steamUrl;
+      winnerBanner.classList.remove('hidden');
+
+      const cardEl = document.getElementById(`card-${pick.id}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    document.getElementById('winnerPlayBtn').addEventListener('click', () => {
+      if (currentWinnerGame) openVideoPlayer(currentWinnerGame.id);
+    });
+
+    document.getElementById('closeWinner').addEventListener('click', () => {
+      winnerBanner.classList.add('hidden');
+      highlightedId = null;
+      currentWinnerGame = null;
+      renderGames();
+    });
+
+    renderFilters();
+    renderGames();
+  </script>
+</body>
+</html>

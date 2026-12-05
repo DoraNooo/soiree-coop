@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Soirée Coop entre Potes — Sélection de jeux</title>
-  <meta name="description" content="7 jeux coop à tester entre potes : PEAK, RV There Yet?, Gamble With Your Friends, Schedule I, R.E.P.O., Lethal Company et Big Walk. Trailers intégrés + votes !" />
-  <meta property="og:title" content="🎮 Soirée Coop entre Potes" />
-  <meta property="og:description" content="Matte les trailers directement sur la page, vote pour les jeux qui te chauffent et partage ton top au groupe !" />
+  <meta name="description" content="17 jeux coop à tester entre potes (Team du lundi chill + bonus intenses) : trailers YouTube intégrés, prix Steam, tri par nombre de joueurs et votes !" />
+  <meta property="og:title" content="🎮 Soirée Coop entre Potes (17 jeux)" />
+  <meta property="og:description" content="Team du lundi chill + bonus coop : matte les trailers directement sur la page, trie par prix ou nombre de joueurs et vote pour tes favoris !" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0b0f19" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,13 +47,13 @@
       <div class="min-w-0">
         <div class="inline-flex items-center gap-2 text-xs font-medium text-indigo-600 dark:text-indigo-400 mb-1">
           <span class="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-          <span>7 idées pour la prochaine session</span>
+          <span id="headerCount">17 idées pour la prochaine session</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
           Soirée Coop entre Potes
         </h1>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
-          Clique sur une vignette pour lancer le trailer, vote pour tes favoris et copie ta sélection pour le groupe.
+          Tape sur une vignette pour lancer le trailer, trie par prix ou joueurs et copie ta sélection pour le groupe.
         </p>
       </div>
 
@@ -66,11 +66,11 @@
           aria-label="Changer de thème"
           class="inline-flex items-center justify-center w-10 h-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-card text-slate-600 dark:text-slate-300 hover:border-indigo-500 transition cursor-pointer shrink-0"
         >
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
           </svg>
         </button>
@@ -93,10 +93,36 @@
       </div>
     </header>
 
-    <!-- Filter Bar (horizontally scrollable on mobile) -->
-    <nav aria-label="Filtres" class="mt-4 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
-      <div id="filterBar" class="inline-flex sm:flex sm:flex-wrap items-center gap-2 whitespace-nowrap py-1"></div>
-    </nav>
+    <!-- Controls: Filter Pills + Sort Select -->
+    <div class="mt-4 space-y-3">
+      <!-- Filter Bar (horizontally scrollable on mobile) -->
+      <nav aria-label="Filtres" class="-mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
+        <div id="filterBar" class="inline-flex sm:flex sm:flex-wrap items-center gap-2 whitespace-nowrap py-0.5"></div>
+      </nav>
+
+      <!-- Sort + Count Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <p id="resultsCount" class="text-xs font-medium text-slate-500 dark:text-slate-400">
+          17 jeux affichés
+        </p>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="sortSelect" class="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
+            Trier par :
+          </label>
+          <select
+            id="sortSelect"
+            class="flex-1 sm:flex-none min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-surface-card text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-indigo-500 cursor-pointer"
+          >
+            <option value="default">Ordre de la liste</option>
+            <option value="price-asc">Prix Steam : du moins cher au plus cher</option>
+            <option value="price-desc">Prix Steam : du plus cher au moins cher</option>
+            <option value="players-desc">Joueurs : plus grand groupe d'abord</option>
+            <option value="players-asc">Joueurs : plus petit groupe d'abord</option>
+          </select>
+        </div>
+      </div>
+    </div>
 
     <!-- Random Winner Banner -->
     <div
@@ -164,6 +190,11 @@
         Afficher tous les jeux
       </button>
     </div>
+
+    <!-- Footer note -->
+    <footer class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+      Prix de base indicatifs Steam (€), hors promotions en cours.
+    </footer>
 
   </div>
 
@@ -294,14 +325,19 @@
 
   <script>
     const GAMES = [
+      // --- Sélection initiale + Team du lundi ---
       {
         id: 'peak',
         appId: '3527290',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg',
         youtubeId: 'jrlUVhLBjG0',
         title: 'PEAK',
         players: '1–4',
+        minPlayers: 1,
         maxPlayers: 4,
-        categories: ['physique'],
+        priceEur: 7.79,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'physique'],
         tags: ['Escalade', 'Physique', 'Chat proximité'],
         description: "Jeu d'escalade coop basé sur la physique où des scouts échoués doivent gravir une montagne qui change chaque jour, avec chat de proximité.",
         steamUrl: 'https://store.steampowered.com/app/3527290/PEAK/',
@@ -310,12 +346,169 @@
         gradient: 'from-sky-900 via-cyan-800 to-teal-700'
       },
       {
+        id: 'schedule-1',
+        appId: '3164500',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg',
+        youtubeId: 'SeekDq3f9UE',
+        title: 'Schedule I',
+        players: '1–4',
+        minPlayers: 1,
+        maxPlayers: 4,
+        priceEur: 19.50,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'gestion'],
+        tags: ['Simulation', 'Gestion', 'Décalé'],
+        description: "Simulation coop décalée où vous partez de zéro pour monter votre petit empire illégal (production, livraisons, gestion et courses-poursuites).",
+        steamUrl: 'https://store.steampowered.com/app/3164500/Schedule_I/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=SeekDq3f9UE',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-emerald-950 via-emerald-800 to-slate-900'
+      },
+      {
+        id: 'dale-dawson',
+        appId: '2920570',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2920570/header.jpg',
+        youtubeId: 'F6ZBWUNdjHA',
+        title: 'Dale & Dawson Stationery Supplies',
+        players: '4–16',
+        minPlayers: 4,
+        maxPlayers: 16,
+        priceEur: 7.79,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'gestion'],
+        tags: ['Déduction sociale', 'Bureau', 'Chat proximité'],
+        description: "Déduction sociale façon « The Office » : les tire-au-flanc font semblant de bosser pendant que le Manager tente de les démasquer et de les virer.",
+        steamUrl: 'https://store.steampowered.com/app/2920570/Dale_Dawson_Stationery_Supplies/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=F6ZBWUNdjHA',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-slate-800 via-blue-900 to-indigo-950'
+      },
+      {
+        id: 'void-crew',
+        appId: '1063420',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1063420/header.jpg',
+        youtubeId: 'fPjZ6nKz9Ro',
+        title: 'Void Crew',
+        players: '1–6',
+        minPlayers: 1,
+        maxPlayers: 6,
+        priceEur: 24.99,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'gestion'],
+        tags: ['Espace', 'Roguelite', 'Vaisseau'],
+        description: "Roguelite spatial coopératif chaotique : pilotez votre vaisseau, gérez l'énergie, les tourelles et les réparations en urgence face à des ennemis dans l'espace.",
+        steamUrl: 'https://store.steampowered.com/app/1063420/Void_Crew/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=fPjZ6nKz9Ro',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-indigo-950 via-sky-900 to-slate-900'
+      },
+      {
+        id: 'sonar',
+        appId: '4096830',
+        headerUrl: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4096830/79e55d368aefa2c2d829264b348c7f0e8eb3d06a/header.jpg',
+        youtubeId: 'AMn2YZlRFuY',
+        title: 'S.O.N.A.R.',
+        players: '1–6',
+        minPlayers: 1,
+        maxPlayers: 6,
+        priceEur: 9.39,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'physique'],
+        tags: ['Sous-marin', 'Coop chaotique', 'Simulation'],
+        description: "Simulateur de sous-marin coop déjanté (Submarine Operators Not Actually Ready) : utilisez le sonar, réparez les avaries et priez pour que vos potes n'appuient pas sur le mauvais bouton.",
+        steamUrl: 'https://store.steampowered.com/app/4096830/SONAR_Submarine_Operators_Not_Actually_Ready/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=AMn2YZlRFuY',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-cyan-950 via-teal-900 to-slate-950'
+      },
+      {
+        id: 'yapyap',
+        appId: '3834090',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3834090/header.jpg',
+        youtubeId: 'UrDRJZTi1fc',
+        title: 'YAPYAP',
+        players: '1–6',
+        minPlayers: 1,
+        maxPlayers: 6,
+        priceEur: 7.79,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'horreur'],
+        tags: ['Magie vocale', 'Horreur fun', 'Chaos'],
+        description: "Horreur coop magique et délirante : incarnez des sbires maladroits envoyés vandaliser la tour d'un sorcier rival à coups de sorts vocaux tout en fuyant des monstres.",
+        steamUrl: 'https://store.steampowered.com/app/3834090/YAPYAP/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=UrDRJZTi1fc',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-purple-950 via-fuchsia-900 to-slate-950'
+      },
+      {
+        id: 'bombanana',
+        appId: '4656000',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4656000/99c086faba625a8d3bc459bab444087d257ccbe1/header.jpg',
+        youtubeId: 'tUulnKZgCJ8',
+        title: 'BOMBANANA!',
+        players: '3',
+        minPlayers: 3,
+        maxPlayers: 3,
+        priceEur: 7.79,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'physique'],
+        tags: ['3 joueurs exact', 'Désamorçage', 'Communication'],
+        description: "Jeu de désamorçage coop explosif à 3 joueurs : un singe aveugle, un sourd et un muet doivent communiquer malgré tout pour couper les bons fils.",
+        steamUrl: 'https://store.steampowered.com/app/4656000/BOMBANANA/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=tUulnKZgCJ8',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-yellow-600 via-amber-600 to-orange-700'
+      },
+      {
+        id: 'fast-food-sim',
+        appId: '2916430',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2916430/header.jpg',
+        youtubeId: 'zL01OLELdas',
+        title: 'Fast Food Simulator',
+        players: '1–6',
+        minPlayers: 1,
+        maxPlayers: 6,
+        priceEur: 14.79,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'gestion'],
+        tags: ['Cuisine', 'Simulation', 'Rush'],
+        description: "Gérez un fast-food en plein rush entre potes : grill, friteuse, commandes au comptoir et drive-through dans une cuisine qui vire vite au chaos total.",
+        steamUrl: 'https://store.steampowered.com/app/2916430/Fast_Food_Simulator/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=zL01OLELdas',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-red-800 via-orange-700 to-amber-700'
+      },
+      {
+        id: 'plateup',
+        appId: '1599600',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599600/header.jpg',
+        youtubeId: 'bjPnPzzo_Bk',
+        title: 'PlateUp!',
+        players: '1–4',
+        minPlayers: 1,
+        maxPlayers: 4,
+        priceEur: 19.50,
+        badge: { text: 'Team du lundi', tone: 'emerald' },
+        categories: ['lundi', 'gestion'],
+        tags: ['Cuisine', 'Roguelite', 'Automatisation'],
+        description: "Cuisine coop façon roguelite : concevez votre restaurant, automatisez la cuisine et survivez à des services de plus en plus intenses sur 15 jours.",
+        steamUrl: 'https://store.steampowered.com/app/1599600/PlateUp/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=bjPnPzzo_Bk',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-rose-700 via-pink-700 to-orange-600'
+      },
+
+      // --- Autres pépites de la liste ---
+      {
         id: 'rv-there-yet',
         appId: '3949040',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3949040/cae24b4ed7f4531be51f0d63f785b7d253f92dc3/header.jpg',
         youtubeId: 'H7mXFwVNX6Y',
         title: 'RV There Yet?',
         players: '1–4',
+        minPlayers: 1,
         maxPlayers: 4,
+        priceEur: 7.79,
         categories: ['physique'],
         tags: ['Road trip', 'Physique', 'Chaos'],
         description: "Road trip chaotique où vous devez ramener votre caravane à bon port en gérant la conduite, les treuils physiques et des obstacles improbables.",
@@ -327,11 +520,14 @@
       {
         id: 'gamble',
         appId: '3892270',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3892270/395e6d7972474333a698b26f8aa5597bf38109a1/header.jpg',
         youtubeId: 'u5GKXiOGiI0',
         title: 'Gamble With Your Friends',
         players: '1–6',
+        minPlayers: 1,
         maxPlayers: 6,
-        categories: ['5plus', 'gestion'],
+        priceEur: 7.79,
+        categories: ['gestion'],
         tags: ['Casino crawler', 'Quota', 'Jusqu’à 6'],
         description: "« Casino crawler » coop avec compte commun et grosse dette : 5 minutes par jour dans une tour de casino pour atteindre le quota sans tout perdre.",
         steamUrl: 'https://store.steampowered.com/app/3892270/Gamble_With_Your_Friends/',
@@ -340,28 +536,16 @@
         gradient: 'from-indigo-950 via-purple-800 to-pink-800'
       },
       {
-        id: 'schedule-1',
-        appId: '3164500',
-        youtubeId: 'SeekDq3f9UE',
-        title: 'Schedule I',
-        players: '1–4',
-        maxPlayers: 4,
-        categories: ['gestion'],
-        tags: ['Simulation', 'Gestion', 'Décalé'],
-        description: "Simulation coop décalée où vous partez de zéro pour monter votre petit empire illégal (production, livraisons, gestion et courses-poursuites).",
-        steamUrl: 'https://store.steampowered.com/app/3164500/Schedule_I/',
-        youtubeUrl: 'https://www.youtube.com/watch?v=SeekDq3f9UE',
-        youtubeLabel: 'Trailer officiel',
-        gradient: 'from-emerald-950 via-emerald-800 to-slate-900'
-      },
-      {
         id: 'repo',
         appId: '3241660',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/62177765c05399116f0453fe1177b00ceed698c4/header_alt_assets_3.jpg',
         youtubeId: '0ais4U7UX14',
         title: 'R.E.P.O.',
         players: '1–6',
+        minPlayers: 1,
         maxPlayers: 6,
-        categories: ['5plus', 'horreur', 'physique'],
+        priceEur: 9.75,
+        categories: ['horreur', 'physique'],
         tags: ['Extraction', 'Horreur fun', 'Physique'],
         description: "Jeu d'extraction horrifique et comique ultra physique : récupérez des objets fragiles dans des lieux hantés tout en évitant des monstres attirés par vos voix.",
         steamUrl: 'https://store.steampowered.com/app/3241660/REPO/',
@@ -372,10 +556,13 @@
       {
         id: 'lethal-company',
         appId: '1966720',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1966720/header.jpg',
         youtubeId: 'm5RB0Ej1mFg',
         title: 'Lethal Company',
         players: '1–4',
+        minPlayers: 1,
         maxPlayers: 4,
+        priceEur: 9.75,
         categories: ['horreur'],
         tags: ['Classique', 'Extraction', 'Horreur'],
         description: "Le classique de l'extraction coop : fouillez des lunes abandonnées pleines de monstres pour vendre de la ferraille et respecter le quota de la Compagnie.",
@@ -387,34 +574,101 @@
       {
         id: 'big-walk',
         appId: '1478500',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1478500/62eeee1507dbac905e128a62f2ce690550238db0/header.jpg',
         youtubeId: 'G0ez7AP4-GM',
         title: 'Big Walk',
         players: '2–12',
+        minPlayers: 2,
         maxPlayers: 12,
-        categories: ['5plus', 'gestion'],
+        priceEur: 19.50,
+        categories: ['gestion'],
         tags: ['Exploration', 'Énigmes', 'Jusqu’à 12'],
         description: "Balade coopérative décalée en monde ouvert par les créateurs d'Untitled Goose Game, centrée sur l'exploration, les énigmes et la communication.",
         steamUrl: 'https://store.steampowered.com/app/1478500/Big_Walk/',
         youtubeUrl: 'https://www.youtube.com/watch?v=G0ez7AP4-GM',
         youtubeLabel: 'Démo gameplay',
         gradient: 'from-sky-500 via-emerald-500 to-lime-600'
+      },
+
+      // --- Bonus coop (moins chill) ---
+      {
+        id: 'deep-rock-galactic',
+        appId: '548430',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/548430/37b58a6c4816ee60b0ca97cb6724d6e904c58c41/header.jpg',
+        youtubeId: 'k4m_5JYrAGM',
+        title: 'Deep Rock Galactic',
+        players: '1–4',
+        minPlayers: 1,
+        maxPlayers: 4,
+        priceEur: 29.99,
+        badge: { text: 'Bonus · Moins chill', tone: 'rose' },
+        categories: ['bonus', 'horreur'],
+        tags: ['FPS Coop', 'Nains spatiaux', 'Rock & Stone'],
+        description: "FPS coop culte avec des nains mineurs de l'espace : explorez des cavernes 100 % destructibles, minez des minerais rares et survivez à des vagues d'aliens.",
+        steamUrl: 'https://store.steampowered.com/app/548430/Deep_Rock_Galactic/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=k4m_5JYrAGM',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-amber-950 via-orange-900 to-stone-900'
+      },
+      {
+        id: 'helldivers-2',
+        appId: '553850',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg',
+        youtubeId: 'Ahx35iVJn10',
+        title: 'HELLDIVERS 2',
+        players: '1–4',
+        minPlayers: 1,
+        maxPlayers: 4,
+        priceEur: 39.99,
+        badge: { text: 'Bonus · Moins chill', tone: 'rose' },
+        categories: ['bonus', 'horreur'],
+        tags: ['TPS Action', 'Stratagèmes', 'Tir allié'],
+        description: "TPS coop explosif et intense : larguez-vous sur des planètes hostiles avec stratagèmes, frappes orbitales et tir allié permanent pour défendre la Super-Terre.",
+        steamUrl: 'https://store.steampowered.com/app/553850/HELLDIVERS_2/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=Ahx35iVJn10',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-yellow-900 via-stone-900 to-slate-950'
+      },
+      {
+        id: 'nmrih-2',
+        appId: '292000',
+        headerUrl: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292000/ba33a8aef67d6a1e3b17b0f1689731334c1ec541/header.jpg',
+        youtubeId: 'tjmehaCsAOc',
+        title: 'No More Room in Hell 2',
+        players: '1–8',
+        minPlayers: 1,
+        maxPlayers: 8,
+        priceEur: 28.99,
+        badge: { text: 'Bonus · Moins chill', tone: 'rose' },
+        categories: ['bonus', 'horreur'],
+        tags: ['Zombies', 'Mort permanente', 'Jusqu’à 8'],
+        description: "Survie zombie hardcore en coop jusqu'à 8 avec mort permanente : démarrez séparés dans le noir, retrouvez votre escouade et survivez jusqu'à l'extraction.",
+        steamUrl: 'https://store.steampowered.com/app/292000/No_More_Room_in_Hell_2/',
+        youtubeUrl: 'https://www.youtube.com/watch?v=tjmehaCsAOc',
+        youtubeLabel: 'Trailer officiel',
+        gradient: 'from-red-950 via-stone-950 to-black'
       }
     ];
 
     const FILTERS = [
       { id: 'all', label: 'Tous', count: GAMES.length },
+      { id: 'lundi', label: 'Team du lundi · Chill', count: GAMES.filter(g => g.categories.includes('lundi')).length },
+      { id: 'bonus', label: 'Bonus (moins chill)', count: GAMES.filter(g => g.categories.includes('bonus')).length },
       { id: '5plus', label: '5+ joueurs', count: GAMES.filter(g => g.maxPlayers >= 5).length },
       { id: 'physique', label: 'Physique & Chaos', count: GAMES.filter(g => g.categories.includes('physique')).length },
-      { id: 'horreur', label: 'Horreur & Extraction', count: GAMES.filter(g => g.categories.includes('horreur')).length },
+      { id: 'horreur', label: 'Horreur & Action', count: GAMES.filter(g => g.categories.includes('horreur')).length },
       { id: 'gestion', label: 'Gestion & Exploration', count: GAMES.filter(g => g.categories.includes('gestion')).length }
     ];
 
     let activeFilter = 'all';
+    let activeSort = 'default';
     const selectedIds = new Set();
     let highlightedId = null;
     let currentWinnerGame = null;
 
     const filterBar = document.getElementById('filterBar');
+    const sortSelect = document.getElementById('sortSelect');
+    const resultsCount = document.getElementById('resultsCount');
     const gamesGrid = document.getElementById('gamesGrid');
     const emptyState = document.getElementById('emptyState');
     const selectionBar = document.getElementById('selectionBar');
@@ -426,7 +680,6 @@
     const winnerTitle = document.getElementById('winnerTitle');
     const winnerSteam = document.getElementById('winnerSteam');
 
-    // Video modal elements
     const videoModal = document.getElementById('videoModal');
     const youtubeIframe = document.getElementById('youtubeIframe');
     const videoModalTitle = document.getElementById('videoModalTitle');
@@ -434,11 +687,16 @@
     const videoModalYoutube = document.getElementById('videoModalYoutube');
     const videoModalSteam = document.getElementById('videoModalSteam');
 
+    function formatPrice(eur) {
+      if (eur === 0) return 'Gratuit';
+      return eur.toFixed(2).replace('.', ',') + ' €';
+    }
+
     function openVideoPlayer(gameId) {
       const game = GAMES.find(g => g.id === gameId);
       if (!game) return;
       videoModalTitle.textContent = game.title;
-      videoModalSub.textContent = `${game.youtubeLabel} · ${game.players} joueurs`;
+      videoModalSub.textContent = `${game.youtubeLabel} · ${game.players} joueurs · ${formatPrice(game.priceEur)}`;
       videoModalYoutube.href = game.youtubeUrl;
       videoModalSteam.href = game.steamUrl;
       youtubeIframe.src = `https://www.youtube-nocookie.com/embed/${game.youtubeId}?autoplay=1&rel=0&playsinline=1`;
@@ -462,15 +720,32 @@
       }
     });
 
-    // Theme toggle
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
     });
 
-    function getFilteredGames() {
-      if (activeFilter === 'all') return GAMES;
-      if (activeFilter === '5plus') return GAMES.filter(g => g.maxPlayers >= 5);
-      return GAMES.filter(g => g.categories.includes(activeFilter));
+    sortSelect.addEventListener('change', (e) => {
+      activeSort = e.target.value;
+      renderGames();
+    });
+
+    function getFilteredAndSortedGames() {
+      let list;
+      if (activeFilter === 'all') list = [...GAMES];
+      else if (activeFilter === '5plus') list = GAMES.filter(g => g.maxPlayers >= 5);
+      else list = GAMES.filter(g => g.categories.includes(activeFilter));
+
+      if (activeSort === 'price-asc') {
+        list.sort((a, b) => a.priceEur - b.priceEur || a.title.localeCompare(b.title));
+      } else if (activeSort === 'price-desc') {
+        list.sort((a, b) => b.priceEur - a.priceEur || a.title.localeCompare(b.title));
+      } else if (activeSort === 'players-desc') {
+        list.sort((a, b) => b.maxPlayers - a.maxPlayers || b.minPlayers - a.minPlayers || a.priceEur - b.priceEur);
+      } else if (activeSort === 'players-asc') {
+        list.sort((a, b) => a.maxPlayers - b.maxPlayers || a.minPlayers - b.minPlayers || a.priceEur - b.priceEur);
+      }
+
+      return list;
     }
 
     function renderFilters() {
@@ -498,7 +773,11 @@
     }
 
     function renderGames() {
-      const list = getFilteredGames();
+      const list = getFilteredAndSortedGames();
+      resultsCount.textContent = list.length <= 1
+        ? `${list.length} jeu affiché`
+        : `${list.length} jeux affichés`;
+
       if (list.length === 0) {
         gamesGrid.innerHTML = '';
         emptyState.classList.remove('hidden');
@@ -509,8 +788,16 @@
       gamesGrid.innerHTML = list.map(game => {
         const isSelected = selectedIds.has(game.id);
         const isWinner = highlightedId === game.id;
-        const steamThumb = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg`;
+        const steamThumb = game.headerUrl || `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg`;
         const ytThumb = `https://i.ytimg.com/vi/${game.youtubeId}/hqdefault.jpg`;
+
+        const badgeHtml = game.badge
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold ${
+              game.badge.tone === 'rose'
+                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/30'
+                : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+            }">${game.badge.text}</span>`
+          : '';
 
         return `
           <article
@@ -532,7 +819,7 @@
               />
 
               <!-- Subtle overlay gradient -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/20 pointer-events-none"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/25 pointer-events-none"></div>
 
               <!-- Clickable Center Play Overlay -->
               <button
@@ -548,18 +835,23 @@
                 </span>
               </button>
 
-              <!-- Player count pill -->
-              <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-black/70 text-white backdrop-blur-sm pointer-events-none">
+              <!-- Player count pill (bottom-left) -->
+              <div class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-black/75 text-white backdrop-blur-sm pointer-events-none">
                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
                   <circle cx="9" cy="7" r="4"></circle>
                   <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
-                <span>${game.players} joueurs</span>
+                <span>${game.players} j.</span>
               </div>
 
-              <!-- Vote / Interest Toggle -->
+              <!-- Steam price pill (bottom-right) -->
+              <div class="absolute bottom-2.5 right-3 inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-600/90 text-white backdrop-blur-sm pointer-events-none tabular-nums shadow-sm">
+                ${formatPrice(game.priceEur)}
+              </div>
+
+              <!-- Vote / Interest Toggle (top-right) -->
               <button
                 type="button"
                 data-toggle="${game.id}"
@@ -578,11 +870,14 @@
               </button>
             </div>
 
-            <div class="p-4 flex flex-col flex-1 gap-3">
-              <!-- Title -->
-              <h2 class="text-base font-bold leading-snug break-words">
-                ${game.title}
-              </h2>
+            <div class="p-4 flex flex-col flex-1 gap-2.5">
+              <!-- Title + Section Badge -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold leading-snug break-words">
+                  ${game.title}
+                </h2>
+                ${badgeHtml}
+              </div>
 
               <!-- Description -->
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed flex-1">
@@ -663,7 +958,7 @@
       const picked = GAMES.filter(g => selectedIds.has(g.id));
       const lines = ['🎮 Mes choix pour la soirée coop :'];
       picked.forEach(g => {
-        lines.push(`• ${g.title} (${g.players} joueurs)`);
+        lines.push(`• ${g.title} (${g.players} j. · ${formatPrice(g.priceEur)})`);
       });
       return lines.join('\n');
     }
@@ -704,6 +999,8 @@
 
     document.getElementById('resetFiltersBtn').addEventListener('click', () => {
       activeFilter = 'all';
+      activeSort = 'default';
+      sortSelect.value = 'default';
       renderFilters();
       renderGames();
     });
@@ -711,7 +1008,7 @@
     document.getElementById('randomBtn').addEventListener('click', () => {
       const pool = selectedIds.size > 0
         ? GAMES.filter(g => selectedIds.has(g.id))
-        : getFilteredGames();
+        : getFilteredAndSortedGames();
       if (pool.length === 0) return;
 
       const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -722,7 +1019,7 @@
       winnerLabel.textContent = selectedIds.size > 0
         ? 'Tiré au sort parmi tes choix'
         : 'Le destin a choisi pour ce soir';
-      winnerTitle.textContent = `${pick.title} (${pick.players} joueurs)`;
+      winnerTitle.textContent = `${pick.title} (${pick.players} j. · ${formatPrice(pick.priceEur)})`;
       winnerSteam.href = pick.steamUrl;
       winnerBanner.classList.remove('hidden');
 
